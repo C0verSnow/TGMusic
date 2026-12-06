@@ -204,3 +204,5 @@ PNG 保存在 assets/bot-avatar.png，JPG 是同一图片的格式转换，供 T
 2. **音频失败日志不透明及空结果防护**：原 `AudioResolver.resolve()` 吞掉所有异常细节且未输出 `video_id`，导致无法从 Actions 日志区分格式缺失、超限、HTTP 403 或转换错误；`extract_info()` 返回 `None` 时还会触发未捕获异常。现增加 `video_id`、异常类型和去 URL 脱敏摘要日志，并为 `extract_info()` 空结果与转码超限补齐处理。
 3. **浏览器退出后备份档案偶发 `FileNotFoundError`**：历史 run 46329272199 在同步全部完成后 8.5 秒报 `FileNotFoundError`，根因是 `BrowserSession.close()` 发出退出指令后立刻执行 `profile_digest()` / `archive_profile()`，Chromium 尚未释放的瞬态文件在遍历中途消失。现于 `close()` 短暂等待运行锁文件释放（最多 5 秒），并在摘要与打包阶段跳过遍历途中消失的瞬态文件，仍保留 `Cookies` 存在性校验。
 4. **Ubuntu 镜像瞬时 503**：历史 run 44524465972 因 `security.ubuntu.com` 返回 503 导致 `apt-get install` 失败，现为 `sync.yml` 和 `ci.yml` 的 `apt-get` 增加 `-o Acquire::Retries=3 --fix-missing`。
+
+远端验证结果：未执行本地编译或本地测试运行；功能分支远端 CI（[run 47657521171](https://github.com/C0verSnow/TGMusic/actions/runs/47657521171)）的 `tests` 与 `docker_browser` 全部通过，远端 `check-audio` 探针（[run 47657538740](https://github.com/C0verSnow/TGMusic/actions/runs/47657538740)）实测原失败歌曲 `fgOzN8pFnek` 成功下载并转码为 `.mp3`（5,008,365 字节）。
