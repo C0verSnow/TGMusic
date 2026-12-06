@@ -80,3 +80,27 @@ class ProfileTests(unittest.TestCase):
             before=profile_digest(directory,ini)
             ini.write_text('changed ini')
             self.assertNotEqual(before,profile_digest(directory,ini))
+
+    def test_profile_digest_and_archive_skip_vanished_transient_files(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root) / 'profile'
+            (directory / 'Default').mkdir(parents=True)
+            cookies = directory / 'Default' / 'Cookies'
+            cookies.write_bytes(b'private-cookie')
+            vanished = directory / 'Default' / 'transient.tmp'
+            ini = Path(root) / 'browser.ini'
+            ini.write_text('[chromium_options]\narguments = []\n')
+            expected_digest = profile_digest(directory, ini)
+            fake_entries = [
+                (directory / 'Default', Path('Default')),
+                (cookies, Path('Default/Cookies')),
+                (vanished, Path('Default/transient.tmp')),
+            ]
+            from unittest.mock import patch
+            with patch('browser_session.profile_files', return_value=fake_entries):
+                self.assertEqual(profile_digest(directory, ini), expected_digest)
+                raw = archive_profile(directory, ini, 'Chromium test')
+            with tarfile.open(fileobj=io.BytesIO(raw), mode='r:*') as archive:
+                names = archive.getnames()
+                self.assertIn('user-data/Default/Cookies', names)
+                self.assertNotIn('user-data/Default/transient.tmp', names)

@@ -91,6 +91,7 @@ class BrowserSession:
         if self.page is not None:
             self.page.quit()
             self.page = None
+            wait_for_browser_exit(self.config.browser_user_data_path)
 
     def cleanup(self):
         self.close()
@@ -159,6 +160,15 @@ def detect_auth(page):
     return "UNKNOWN"
 
 
+def wait_for_browser_exit(directory, timeout=5):
+    deadline = time.monotonic() + timeout
+    while any((directory / name).is_symlink() or (directory / name).exists()
+              for name in ("SingletonLock", "SingletonSocket", "DevToolsActivePort")):
+        if time.monotonic() >= deadline:
+            break
+        time.sleep(0.1)
+
+
 def profile_files(directory):
     for path in sorted(directory.rglob("*")):
         relative = path.relative_to(directory)
@@ -170,13 +180,19 @@ def profile_files(directory):
 def profile_digest(directory, ini_path):
     digest = hashlib.sha256(Path(ini_path).read_bytes())
     for path, relative in profile_files(directory):
+        try:
+            if path.is_symlink():
+                payload = b"link:" + os.readlink(path).encode()
+            elif path.is_file():
+                payload = hashlib.sha256(path.read_bytes()).digest()
+            elif path.exists():
+                payload = b"directory"
+            else:
+                continue
+        except FileNotFoundError:
+            continue
         digest.update(str(relative).encode() + b"\x00")
-        if path.is_symlink():
-            digest.update(b"link:" + os.readlink(path).encode())
-        elif path.is_file():
-            digest.update(hashlib.sha256(path.read_bytes()).digest())
-        else:
-            digest.update(b"directory")
+        digest.update(payload)
     return digest.hexdigest()
 
 
@@ -192,5 +208,8 @@ def archive_profile(directory, ini_path, browser_version=""):
         archive.add(ini_path, arcname="config/browser.ini", recursive=False)
         archive.add(directory, arcname="user-data", recursive=False)
         for path, relative in profile_files(directory):
-            archive.add(path, arcname="user-data/" + str(relative), recursive=False)
+            try:
+                archive.add(path, arcname="user-data/" + str(relative), recursive=False)
+            except FileNotFoundError:
+                continue
     return buffer.getvalue()

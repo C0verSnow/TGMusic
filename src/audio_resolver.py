@@ -1,4 +1,5 @@
 import logging
+import re
 import subprocess
 from pathlib import Path
 
@@ -7,7 +8,7 @@ from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
 from models import SyncError
-from utils import RequestPacer
+from utils import RequestPacer, safe_label
 
 MAX_AUDIO_BYTES = 49_000_000
 
@@ -23,9 +24,18 @@ class AudioResolver:
         self.pacer.wait()
         try:
             source = self.download(song, directory)
-            return self.convert(source, directory, song.video_id) if source else None
-        except (DownloadError, SyncError, subprocess.SubprocessError, OSError):
-            logging.warning("Audio unavailable; keep song for retry instead of sending a link")
+            if not source:
+                logging.warning("Audio unavailable for %s (download produced no file); keep song for retry instead of sending a link",
+                                song.video_id)
+                return None
+            converted = self.convert(source, directory, song.video_id)
+            if not converted:
+                logging.warning("Audio unavailable for %s (converted file exceeds size limit); keep song for retry instead of sending a link",
+                                song.video_id)
+            return converted
+        except (DownloadError, SyncError, subprocess.SubprocessError, OSError) as error:
+            logging.warning("Audio unavailable for %s (%s: %s); keep song for retry instead of sending a link",
+                            song.video_id, type(error).__name__, sanitize_error(error))
             return None
         finally:
             self.pacer.defer()
@@ -51,6 +61,8 @@ class AudioResolver:
                     path=cookie["path"], secure=cookie["secure"],
                     expires=cookie["expires"] if cookie.get("expires", -1) > 0 else None))
             result = downloader.extract_info(song.url, download=True)
+            if not result:
+                return None
             source = Path(downloader.prepare_filename(result))
         return source if source.is_file() else None
 
@@ -66,3 +78,8 @@ class AudioResolver:
 def limit_download(progress):
     if progress.get("downloaded_bytes", 0) > MAX_AUDIO_BYTES:
         raise DownloadError("Audio exceeds the download size limit")
+
+
+def sanitize_error(error):
+    text = re.sub(r"https?://\S+", "[url]", str(error))
+    return safe_label(text) or "no details"

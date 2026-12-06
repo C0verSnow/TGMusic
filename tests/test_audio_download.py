@@ -128,3 +128,18 @@ class AudioDownloadTests(unittest.TestCase):
             self.assertIsNone(self.resolver.resolve(self.song('/missing.wav'), directory))
             self.assertIsNotNone(self.resolver.resolve(self.song(), directory))
         self.assertEqual(self.delays, [30])
+
+    def test_failure_log_includes_video_id_and_redacts_urls(self):
+        with tempfile.TemporaryDirectory() as directory, self.assertLogs(level='WARNING') as logs:
+            self.assertIsNone(self.resolver.resolve(self.song('/missing.wav'), directory))
+        joined = '\n'.join(logs.output)
+        self.assertIn('abcdefghijk', joined)
+        self.assertIn('DownloadError', joined)
+        self.assertNotIn('http://127.0.0.1', joined)
+
+    def test_empty_extract_info_result_returns_none_cleanly(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch('audio_resolver.YoutubeDL.extract_info', return_value=None), \
+                self.assertLogs(level='WARNING') as logs:
+            self.assertIsNone(self.resolver.resolve(self.song(), directory))
+        self.assertIn('abcdefghijk', '\n'.join(logs.output))

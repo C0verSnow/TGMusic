@@ -121,7 +121,7 @@ Organization Secrets 保存共用的 `INFISICAL_CLIENT_ID` 和 `INFISICAL_CLIENT
 
 调度请求被 GitHub 拒绝时不推进到期时间，下次检查继续请求；GitHub 接受任务后记录请求时间，实际下载或发送失败仍由 Runner 报告给 Owner。定时触发不等于歌曲全部发送成功，不自动重发回执不明的歌曲。未初始化、没有启用目标或已有同步持有租约时不请求新任务；到期时间保留，之后的检查仍会尝试。Admin 在私聊只触发其授权目标，在群组只触发当前群组；Owner 在私聊可触发全部目标。
 
-工作流使用 Python 3.12、Node 22；锁定 DrissionPage 4.1.1.4、Mihomo 1.19.34、Infisical CLI 0.45.6、yt-dlp 2026.10.26 和 yt-dlp-ejs 0.8.0。二进制安装脚本核对仓库内固定的 SHA-256。同步 job 使用短期 `GITHUB_TOKEN` 的 `contents: write`，自动提交 `docs/latest.md` 到当前运行分支，并使用 `actions: write` 排队下一轮；CI 仍为 `contents: read`。同步任务每轮 30 分钟超时，发送阶段最多 20 分钟；同一并发组串行执行，`queue: max` 保留已排队的同步。
+工作流使用 Python 3.12、Node 22；锁定 DrissionPage 4.1.1.4、Mihomo 1.19.34、Infisical CLI 0.45.6、yt-dlp 2026.12.6 和 yt-dlp-ejs 0.9.0。二进制安装脚本核对仓库内固定的 SHA-256。同步 job 使用短期 `GITHUB_TOKEN` 的 `contents: write`，自动提交 `docs/latest.md` 到当前运行分支，并使用 `actions: write` 排队下一轮；CI 仍为 `contents: read`。同步任务每轮 30 分钟超时，发送阶段最多 20 分钟；同一并发组串行执行，`queue: max` 保留已排队的同步。
 
 音频获取失败时，可在 Run workflow 选择 `operation=check-audio`，填写当前配置歌单中的 `video_id`。它在远端恢复真实档案并调用正式音频解析、下载与转码，只输出正式解析是否成功、音频格式和文件大小，不发送消息、不修改歌曲历史，也不上传登录档案。检查失败不会被算作音频发送成功。
 
