@@ -10,20 +10,23 @@
 
 ## 想做：
 
-- [1796565061] 升级 `yt-dlp` 和 `yt-dlp-ejs` 到最新稳定 wheel 版本，补齐音频失败脱敏日志和空结果保护
-- [1796565061] 修复浏览器关闭后备份档案偶发 `FileNotFoundError` 的隐患，以及 CI/同步工作流 `apt-get` 遇到 503 时的重试能力
-- [1796565061] 补充单测并更新 README、design.md 文档
-- [1796565061] 推送 feature 分支跑通远端 CI，并用远端 `check-audio` 实测 `fgOzN8pFnek` 音频下载是否恢复
-- [1796565061] 提交 PR、确认检查全绿后合并并关闭 Issue #17
+- [1796565261] 创建 PR，等 PR 上的远端 CI 全绿后合并到 `main` 并关闭 Issue #17
 
 ## 做完：
 
 - [1796565061] 克隆 `C0verSnow/TGMusic` 仓库并切出 `feature/issue-17-fix-sync-failure` 分支
 - [1796565061] 拉取并排查了 run 47649608704 以及近期所有失败 run（46329272199、44524465972、44031674794）的完整日志和源码
 - [1796565061] 在 GitHub 和 PyPI 核对了 `yt-dlp` 2026.12.6 和 `yt-dlp-ejs` 0.9.0 的发布记录、YouTube 播放器修复内容和纯 Python wheel
+- [1796565261] 升级 `requirements.txt` 中的 `yt-dlp==2026.12.6` 和 `yt-dlp-ejs==0.9.0`，给 `AudioResolver` 补齐失败脱敏日志、空结果保护和超限提示
+- [1796565261] 修复 `BrowserSession` 关闭后备份档案的瞬态 `FileNotFoundError` 竞态，并给 `sync.yml` / `ci.yml` 的 `apt-get` 加上重试参数
+- [1796565261] 补充 `test_audio_download.py` 和 `test_profile.py` 单测，更新 `README.md` 与 `docs/design.md`
+- [1796565261] 远端 CI（run 47657521171）全部通过，`tests` 与 `docker_browser` 全绿
+- [1796565261] 远端 `check-audio` 探针（run 47657538740）实测原失败歌曲 `fgOzN8pFnek` 成功下载并转码为 `.mp3`（5,008,365 字节）
 
 ## 没做：
 
+- [1796565261] 未执行本地编译或本地测试运行（遵循仓库约定，全部验证走远端 CI 与远端探针）
+
 ## 在做：
 
-- [1796565061] 修改依赖版本、音频解析日志与保护、浏览器备份防竞态、工作流 apt 重试，以及对应单测和文档
+- [1796565261] 整理四象限任务清单，补充远端验证结果记录后提交 PR
