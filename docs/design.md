@@ -194,3 +194,13 @@ PNG 保存在 assets/bot-avatar.png，JPG 是同一图片的格式转换，供 T
 | [Telegraf](https://github.com/telegraf/telegraf) | 9,208 星，MIT，2026-09-24 提交，#2095 有回复并关闭 | Node/TypeScript；[Context](https://github.com/telegraf/telegraf/blob/v4/src/context.ts) 从当前消息获取 chat。参考当前聊天 ID 的作用域，不引入框架。两个项目都不能替代 Telegram 隐私模式、管理员权限或外部调度 |
 
 调度依据 [Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) 与 [scheduled handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/)：scheduledTime 是毫秒，D1 存 Unix 秒；配置传播最多约 15 分钟。继续原生 fetch，不新增依赖，不复制候选源码。回归用现有 Node 测试入口、正式迁移和真实 SQLite，外部 Telegram/GitHub 保留现有 fetch 替身；所有执行在现有远端 CI。本地只做语法、阅读及差异检查。
+
+
+## Issue #17：排查 run 47649608704 失败与潜在隐患修复
+
+2026-12-06 核对失败运行 [run 47649608704](https://github.com/C0verSnow/TGMusic/actions/runs/47649608704) 及近期历史失败记录（46329272199、44524465972、44031674794），定位到直接原因与三处潜在隐患：
+
+1. **yt-dlp 与 EJS 锁定版本过期**：run 47649608704 中新增歌曲 `fgOzN8pFnek`（跳楼机）在 `AudioResolver.resolve()` 下载失败导致本轮退出码 1。核对 GitHub 与 PyPI 发布记录，原锁定版本 `yt-dlp==2026.10.26` 与 `yt-dlp-ejs==0.8.0` 落后于 2026-11-23 与 2026-12-06 两次正式发布，缺少 YouTube 播放器 JS 重构（#18135）、默认客户端调整（#18131/#18187）、`web_embedded` 回退（#18188）、STS 临时修复（#18126）以及 [yt-dlp/ejs 0.9.0](https://github.com/yt-dlp/ejs/releases/tag/0.9.0) 的 `tcl` 变体支持。本次升级锁定至 `yt-dlp==2026.12.6` 和 `yt-dlp-ejs==0.9.0`（均为零传递依赖的纯 Python wheel，支持 Python >=3.11）。
+2. **音频失败日志不透明及空结果防护**：原 `AudioResolver.resolve()` 吞掉所有异常细节且未输出 `video_id`，导致无法从 Actions 日志区分格式缺失、超限、HTTP 403 或转换错误；`extract_info()` 返回 `None` 时还会触发未捕获异常。现增加 `video_id`、异常类型和去 URL 脱敏摘要日志，并为 `extract_info()` 空结果与转码超限补齐处理。
+3. **浏览器退出后备份档案偶发 `FileNotFoundError`**：历史 run 46329272199 在同步全部完成后 8.5 秒报 `FileNotFoundError`，根因是 `BrowserSession.close()` 发出退出指令后立刻执行 `profile_digest()` / `archive_profile()`，Chromium 尚未释放的瞬态文件在遍历中途消失。现于 `close()` 短暂等待运行锁文件释放（最多 5 秒），并在摘要与打包阶段跳过遍历途中消失的瞬态文件，仍保留 `Cookies` 存在性校验。
+4. **Ubuntu 镜像瞬时 503**：历史 run 44524465972 因 `security.ubuntu.com` 返回 503 导致 `apt-get install` 失败，现为 `sync.yml` 和 `ci.yml` 的 `apt-get` 增加 `-o Acquire::Retries=3 --fix-missing`。
