@@ -5,7 +5,7 @@
 依据机器人发送成功记录与 Telegram 消息 ID 核对；不是完整聊天历史，也不检测消息被删除。
 音频目标只有 audio 算完成，旧 link 会补音频；旧 baseline 算未发送，待核对项目不会自动重发。
 
-清单生成时间（UTC）：2026-12-07T06:31:55+00:00
+清单生成时间（UTC）：2026-12-07T12:32:05+00:00
 
 ## 聊天 -1004447109031
 
@@ -144,6 +144,7 @@
 | GwGfHjOnwsI | Paris in the Rain | Lauv | 已发送 | audio | 43 | 2026-11-13T17:25:19+00:00 | 是 |
 | Gx-SOE302Ys | 愛你沒差 | 周杰倫 | 已发送 | audio | 64 | 2026-11-13T17:41:33+00:00 | 是 |
 | HIpnPLiD_6Y | Attachments (feat. Taliban Glizzy) | Pressa | 已发送 | audio | 18 | 2026-11-13T17:05:00+00:00 | 是 |
+| HegSBovl24I | 利比《跳楼机》(官方歌词MV)｜LBI - Jumping Machine (Official Lyric Video) | Sony Music China索尼音樂中國 | 已发送 | audio | 139 | 2026-12-07T12:32:02+00:00 | 是 |
 | Hp6ihd4crKI | Flying Bird (Ins.) | S087 | 已发送 | audio | 29 | 2026-11-13T17:13:19+00:00 | 是 |
 | IEFW6NRyyf0 | 还是会想你 | H3r3, 林达浪 | 已发送 | audio | 99 | 2026-11-13T18:08:06+00:00 | 是 |
 | IIY0yDePTpw | One Time | Justin Bieber | 已发送 | audio | 42 | 2026-11-13T17:24:26+00:00 | 是 |
@@ -184,7 +185,7 @@
 | e4ppGoPYuBI | 算什麼男人 | 周杰倫 | 已发送 | audio | 79 | 2026-11-13T17:52:49+00:00 | 是 |
 | eZJ6EiRoOWo | 瞬 | 鄭潤澤 | 已发送 | audio | 78 | 2026-11-13T17:52:07+00:00 | 是 |
 | f1r0XZLNlGQ | One Of The Girls (Instrumental) | The Weeknd, Lily Rose Depp, JENNIE | 已发送 | audio | 100 | 2026-11-13T18:08:49+00:00 | 是 |
-| fgOzN8pFnek | 跳楼机 | Lu Yichen | 已发送 | audio | 137 | 2026-12-06T18:31:29+00:00 | 是 |
+| fgOzN8pFnek | 跳楼机 | Lu Yichen | 已发送 | audio | 137 | 2026-12-06T18:31:29+00:00 | 否 |
 | fqRjZ14Z4R0 | 那些你很冒險的夢 | 林俊傑 | 已发送 | audio | 94 | 2026-11-13T18:04:34+00:00 | 是 |
 | g6aqn84d6Io | 妳聽得到 | 周杰倫 | 已发送 | audio | 60 | 2026-11-13T17:38:44+00:00 | 是 |
 | gHk8MIx6nfY | 第57次取消发送 | 菲菲公主 | 已发送 | audio | 103 | 2026-11-13T18:11:06+00:00 | 是 |
