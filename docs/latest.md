@@ -5,7 +5,7 @@
 依据机器人发送成功记录与 Telegram 消息 ID 核对；不是完整聊天历史，也不检测消息被删除。
 音频目标只有 audio 算完成，旧 link 会补音频；旧 baseline 算未发送，待核对项目不会自动重发。
 
-清单生成时间（UTC）：2026-12-26T18:31:36+00:00
+清单生成时间（UTC）：2026-12-27T00:31:15+00:00
 
 ## 聊天 -1004447109031
 
@@ -120,7 +120,7 @@
 | 1YUV6jweYHE | 心跳 - Heart Beat | Wang Leehom | 已发送 | audio | 62 | 2026-11-13T17:40:10+00:00 | 是 |
 | 1hOfUcLaqxs | 盛哲 - 在你的身边【我以为忘了想念】By Your Side (Official Lyric Video) | 盛哲 | 已发送 | audio | 58 | 2026-11-13T17:37:22+00:00 | 是 |
 | 1qlndQwwVws | Phone Kisses | suhmeduh | 已发送 | audio | 44 | 2026-11-13T17:26:01+00:00 | 是 |
-| 2AfVKrw9J-4 | Imagination | Shawn Mendes | 已发送 | audio | 140 | 2026-12-26T18:31:33+00:00 | 是 |
+| 2AfVKrw9J-4 | Imagination | Shawn Mendes | 已发送 | audio | 140 | 2026-12-26T18:31:33+00:00 | 否 |
 | 4VcrLS7y04s | 雨過後的風景 | 蔡詩芸 | 已发送 | audio | 134 | 2026-11-16T19:33:08+00:00 | 是 |
 | 4ccnKDx1bHk | Creepin&#x27; up on You | Darren Hayes | 已发送 | audio | 26 | 2026-11-13T17:10:50+00:00 | 是 |
 | 4yusD9y7T5Y | 陳冠希 / MC仁 / 廚房仔 - Everywhere we go Official MV - 官方完整版MV | Golden Dynamic - YouTube Certified MCN | 已发送 | audio | 105 | 2026-11-13T18:12:31+00:00 | 是 |
@@ -211,6 +211,6 @@
 | vTMAa6zZ7jY | 7 Years | Lukas Graham | 已发送 | audio | 13 | 2026-11-13T17:01:29+00:00 | 是 |
 | vpBYwcf1p9I | 說好的幸福呢 | 周杰倫 | 已发送 | audio | 88 | 2026-11-13T17:59:04+00:00 | 是 |
 | vxucCfcMFCk | 唯一 (三立/台視戲劇【戀愛是科學】插曲) | 告五人 | 已发送 | audio | 57 | 2026-11-13T17:36:37+00:00 | 是 |
-| wQN52ySvSeI | Imagination | Shawn Mendes | 已发送 | audio | 36 | 2026-11-13T17:19:31+00:00 | 否 |
+| wQN52ySvSeI | Imagination | Shawn Mendes | 已发送 | audio | 36 | 2026-11-13T17:19:31+00:00 | 是 |
 | zgQ6MvF9kC0 | 泡沫 | Swang多雷 | 已发送 | audio | 70 | 2026-11-13T17:45:49+00:00 | 是 |
 
